@@ -86,7 +86,7 @@ Push-Location -LiteralPath $env:TEMP
 $OldPath = $env:Path
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 try {
-  foreach ($Name in @("freefall-brain.cmd", "freefall-windows.exe", "desksaarthi-demo.cmd")) {
+  foreach ($Name in @("freefall-brain.cmd", "freefall-windows.exe", "desksaarthi-demo.cmd", "desksaarthi.cmd", "desksaarthi-doctor.cmd")) {
     $Found = @(& where.exe $Name 2>$null)
     if ($LASTEXITCODE -ne 0 -or -not $Found) { throw "$Name is not on PATH after install" }
     $Want = Join-Path $BinDir $Name
@@ -101,6 +101,16 @@ try {
     }
     Write-Host $Demo
   }
+  $Doctor = & cmd.exe /d /c "desksaarthi-doctor.cmd" | Out-String
+  if ($LASTEXITCODE -ne 0 -or $Doctor -notmatch "DeskSaarthi doctor: PASS") {
+    throw "Installed doctor failed. Output: $Doctor"
+  }
+  Write-Host $Doctor
+  $Session = @("/help", "/demo", "/demo", "/quit") | & cmd.exe /d /c "desksaarthi.cmd" | Out-String
+  if ($LASTEXITCODE -ne 0 -or ([regex]::Matches($Session, "DeskSaarthi offline demo: PASS")).Count -ne 2) {
+    throw "Interactive console failed. Output: $Session"
+  }
+  Write-Host $Session
   # By name, through the bin\ launcher, to the brain: it answers --help.
   $Help = & cmd.exe /d /c "freefall-brain.cmd --help" | Out-String
   if ($LASTEXITCODE -ne 0 -or $Help -notmatch "usage") { throw "freefall-brain.cmd --help by name failed: $Help" }

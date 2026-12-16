@@ -38,6 +38,14 @@ Use non-sensitive fixture applications and no elevated windows. Prefer a clean d
 
 Additional acceptance after branded packaging: separate identity and safe upgrade/uninstall coexistence with upstream Freefall. Evidence fields: date, commit, OS/build, architecture, display scaling, test ID, expected and actual result, pass/fail, and redacted log reference. Run tests without recording personal data.
 
-## Next action
+## PR #3 laptop evidence, 16 December 2026
 
-Review CI results and known failures. Fix build/packaging or test blockers before proceeding. Do not mark Phase 0 complete without observed automated baseline; do not mark Windows compatibility complete without physical-machine acceptance.
+[Windows test build](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49896887746) from PR head `c940b43`. The tester ran `desksaarthi-demo` twice from PowerShell. Both runs reported five successful commands and PASS on ports 53292 and 62969 respectively. The second run returned exit code 0. A listener query for 53292 returned no rows after the second run. No separate check was reported for port 62969, elevation, or a concurrent listener on 8765. The simulated backend did not test live AI or native input.
+
+## Phase 1B laptop acceptance
+
+1. Use the new test MSI on a clean x64 Windows test system. Confirm its SHA256 before installation. Open a fresh non-elevated PowerShell.
+2. Run `desksaarthi-doctor` and check `$LASTEXITCODE` is 0. Start `desksaarthi`.
+3. Run `/log on`, `/demo`, `/demo`, and `/doctor`. Check for success after each and verify the reported listeners close. If a service already uses 8765, leave it alone and confirm it remains available.
+4. Optionally select an installed local Ollama model and enter two harmless tasks. Verify independent replies. Select an unavailable model and verify the prompt returns without sending anything to a different provider.
+5. Use `/model demo`, `/log off`, then `/quit`. Check exit code 0, no leftover backend and no task text or keys in the event log. Confirm the two new commands are removed on uninstall.
