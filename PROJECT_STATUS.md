@@ -24,6 +24,6 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 
 [Windows baseline run 49875944378](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49875944378) passed on commit `4a1fe96`. The laptop tester confirmed installation, Start menu registration, backend connection, simulated desktop, private dry runs with Notepad, Chrome and Calculator, the second-monitor capture border and double-Esc cancellation. The scripted provider cannot verify screen interpretation, isolation or live input.
 
-See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and security checks run automatically. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
+See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and CodeQL for Python, Rust and GitHub Actions run automatically. The manual macOS workflow includes Swift CodeQL. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
 
 Next, review the updated CI results before merging PR #2. The installer still uses the inherited Freefall name.
