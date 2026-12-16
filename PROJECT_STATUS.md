@@ -1,6 +1,6 @@
 # DeskSaarthi project status
 
-Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent release: not yet published.
+Date: 2026-12-16. Current stage: Phase 1 (in progress). First independent release: not yet published.
 
 ## Baseline
 
@@ -9,7 +9,7 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 - Inherited project version: 0.2.0 (not DeskSaarthi release)
 - Repository: https://github.com/sarjukathiriya-creator/DeskSaarthi
 - Licence: MIT, original notice retained.
-- Repo identity renamed; identity/roadmap PR #1 merged (6764a17df8e3cd490f3ce307cba15d51a7324019). Focused Windows baseline workflow prepared for review.
+- Repo identity renamed; identity/roadmap PR #1 merged (6764a17df8e3cd490f3ce307cba15d51a7324019). [Phase 0 PR #2](https://github.com/sarjukathiriya-creator/DeskSaarthi/pull/2) merged at `7b00330` after Windows baseline, CI and CodeQL passed.
 
 ## Known gaps to verify
 
@@ -26,4 +26,4 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 
 See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and CodeQL for Python, Rust and GitHub Actions run automatically. The manual macOS workflow includes Swift CodeQL. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
 
-Next, review the updated CI results before merging PR #2. The installer still uses the inherited Freefall name.
+Phase 1 adds a one-command offline self-test with automatic port assignment and cleanup. MSI validation now runs it twice. Physical verification of this new command as a standard user is pending. The inherited interactive launcher, live backend recovery and full Windows diagnostics remain follow-up work.
