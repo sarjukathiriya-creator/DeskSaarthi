@@ -25,7 +25,9 @@ Until packaging is migrated, the inherited runtime and build commands retain the
 
 ## Windows console (Phase 1B test MSI)
 
-Use a new non-administrator PowerShell window after installing the matching test build. The existing Freefall Start menu shortcut still opens the inherited launcher.
+Open **DeskSaarthi** from the Start menu after installing this test build. The console starts at `[demo] >` without connecting to port 8765 or requesting a model key. Apps and features still lists Freefall. Older builds can open the same console from `C:\Program Files\Freefall\bin\desksaarthi.cmd` if Phase 1B is installed. The separate legacy `freefall.cmd` still uses the original backend.
+
+For command-line checks, open a fresh non-administrator PowerShell window.
 
 ```powershell
 desksaarthi-doctor
@@ -55,7 +57,7 @@ Open a fresh PowerShell window as a normal user after installation and run the f
 desksaarthi-demo
 ```
 
-The command starts a temporary loopback server on an OS-assigned port, runs the Windows client with a simulated desktop and scripted model, and exits. No model key or separate brain window is needed. It does not test real screen understanding or live control. The original Start menu launcher is unchanged.
+The command starts a temporary loopback server on an OS-assigned port, runs the Windows client with a simulated desktop and scripted model, and exits. No model key or separate brain window is needed. It does not test real screen understanding or live control.
 
 Look for `DeskSaarthi offline demo: PASS` and exit code 0 (`$LASTEXITCODE`). Run it again to check recovery. If the command is missing, try `& "C:\Program Files\Freefall\bin\desksaarthi-demo.cmd"`. If the file is absent, check your installer version. A timeout stops the client after 45 seconds. A retry starts a fresh session.
 

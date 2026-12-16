@@ -3,8 +3,8 @@
 The v0.2.0 MSI had no setup screens and no Start menu entry: it copied files
 to Program Files and added bin\\ to PATH, so to a new user it looked like
 nothing happened. The installer now shows the license, its progress and a
-last page that names the install folder; a Start menu entry starts the brain
-and asks for tasks through a cmd launcher (no new program); and Apps and
+last page that names the install folder; a Start menu entry opens the
+DeskSaarthi offline console (no new program); and Apps and
 features lists Freefall. The CI and release msi jobs install the built MSI,
 check all of that and remove it (check-msi.ps1). These tests read the files;
 the MSI is built and installed on Windows in CI.
@@ -45,7 +45,12 @@ def test_a_start_menu_entry_runs_the_launcher():
     assert len(menu) == 1
     (comp,) = menu[0].findall(f"{W}Component")
     (link,) = comp.findall(f"{W}Shortcut")
-    assert link.get("Name") == "Freefall" and link.get("Target") == "[INSTALLFOLDER]freefall.cmd"
+    assert link.get("Name") == "DeskSaarthi"
+    assert link.get("Target") == r"[INSTALLFOLDER]bin\desksaarthi.cmd"
+    assert not link.get("Arguments")
+    launcher = (PKG / "bin" / "desksaarthi.cmd").read_text(encoding="ascii")
+    assert "-m freefall.windows_console" in launcher
+    assert "freefall-brain" not in launcher and "8765" not in launcher
     assert link.get("WorkingDirectory") == "INSTALLFOLDER"
     key = comp.find(f"{W}RegistryValue")
     assert key.get("KeyPath") == "yes" and key.get("Root") == "HKCU"  # ICE43
@@ -62,6 +67,7 @@ def test_the_installer_has_pages_and_says_where_freefall_went():
     # Set at run time in the UI sequence, so [INSTALLFOLDER] is the real folder.
     assert last.get("Sequence") == "ui" and last.get("After") == "CostFinalize"
     assert "[INSTALLFOLDER]" in last.get("Value") and "Start menu" in last.get("Value")
+    assert "DeskSaarthi" in last.get("Value")
     assert len(last.get("Value")) <= 120, "the last page has room for about three short lines"
 
 
@@ -235,7 +241,7 @@ def test_the_launcher_starts_the_brain_once_and_runs_tasks_in_dry_run():
     # A typed task stays text: delayed expansion, quotes dropped, one argument.
     assert "setlocal EnableDelayedExpansion" in body and 'set "TASK=!TASK:"=!"' in body
     assert '"!CLIENT!" --text "!TASK!"' in body
-    assert "--mode" not in body, "the Start menu entry runs in the client's default mode, dry-run"
+    assert "--mode" not in body, "the legacy launcher runs in the client's default mode, dry-run"
 
 
 def test_ci_and_release_install_check_and_remove_the_msi():
@@ -244,8 +250,8 @@ def test_ci_and_release_install_check_and_remove_the_msi():
         assert job.index("build-msi.ps1") < job.index("check-msi.ps1"), name
     for needle in (
         'DisplayName -ceq "Freefall"',
-        "Start Menu\\Programs\\Freefall.lnk",
-        'Join-Path $InstallDir "freefall.cmd"',
+        "Start Menu\\Programs\\DeskSaarthi.lnk",
+        r'Join-Path $InstallDir "bin\desksaarthi.cmd"',
         "/qn",
         "/l*v",
         "-notin @(0, 3010, 1641)",

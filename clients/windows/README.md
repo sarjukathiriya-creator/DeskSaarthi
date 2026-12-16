@@ -112,7 +112,7 @@ above are fully tested on macOS.
 the release client in `bin\` (added to PATH), the python.org Windows
 embeddable Python in `brain\python\` (version and SHA-256 pinned in the
 script), the brain and its dependencies next to it, `freefall-brain.cmd`
-to start it on loopback, and `freefall.cmd`, the Start menu entry. Only
+to start it on loopback, and the legacy `freefall.cmd` launcher. Only
 `bin\` goes on PATH, so `bin\freefall-brain.cmd` runs the brain launcher one
 folder up: `freefall-brain.cmd` (arguments pass through, e.g. `--port 8799`)
 and `freefall-windows` both work by name in a new terminal (public #1105).
@@ -127,21 +127,15 @@ and `freefall-windows` both work by name in a new terminal (public #1105).
   it closes. If the brain exits before it listens, never listens, or dies
   during the run, the error ends with the brain's own output, one `brain:`
   line each. A brain that already listens is used as is. `--fake` never
-  starts one (it is the Start menu entry's check), and a client outside an
+  starts one (the legacy launcher uses this check), and a client outside an
   install adds how to start a brain to "cannot reach the brain".
 
 - **What a user sees.** The installer shows the license, its progress and a
   last page that says where Freefall was installed and that it is in the
   Start menu (WiX's UI extension, pinned to the WiX version). The Start menu
-  entry "Freefall" (all users) runs `freefall.cmd`. It first says that the
-  Windows preview plans each task and shows what it would do, and does not
-  click or type yet. It starts the brain in its own minimized window through
-  `freefall-brain.cmd`, unless a brain already answers. It waits up to a
-  minute for the connection check to pass (`freefall-windows --fake` with no
-  task: fake backends, so the check installs no input hooks and captures no
-  screen), then asks for tasks and runs each one with `freefall-windows` in
-  dry-run. `cmd.exe` runs both launchers, so no new program ships for them;
-  the build writes them with CRLF line ends. Apps and features lists Freefall
+  entry "DeskSaarthi" opens `bin\desksaarthi.cmd` in offline demo mode.
+  The console starts a temporary server only when a demo or doctor runs.
+  The legacy `freefall.cmd` launcher remains available by path. Apps and features lists Freefall
   with links to the project and its issues, and removes it.
 - **Install check.** The `msi` CI job and the release job run
   `packaging/check-msi.ps1` on the runner after the build. It installs the
