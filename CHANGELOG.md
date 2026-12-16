@@ -11,3 +11,4 @@ All DeskSaarthi-specific changes are recorded here; upstream history remains in 
 - Added focused Windows baseline workflow, acceptance checklist, and test-artifact checksum handling. PR #1 merged; runtime remains unchanged. The Windows baseline passed and produced a test MSI.
 - Moved macOS Python, Rust, Swift, Swift CodeQL and installer checks to a manual workflow. Windows, Linux and non-Swift security checks remain automatic.
 - Added `desksaarthi-demo` to the Windows test MSI with a temporary local backend, simulated desktop, timeout and restart checks. PR #2 completed the Phase 0 baseline.
+- Keep the Windows graphics device alive through capture session teardown and verify the offline demo launcher in packaging tests.

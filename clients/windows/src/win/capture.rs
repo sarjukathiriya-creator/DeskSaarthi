@@ -244,11 +244,13 @@ fn monitors() -> Vec<Monitor> {
 }
 
 pub struct WinCapture {
-    d3d: D3d,
     jpeg: Jpeg,
     monitors: Vec<Monitor>,
     /// Open streams: monitors keyed by -(display id), windows by HWND.
     streams: HashMap<isize, Stream>,
+    // Rust drops fields in declaration order. Keep the device alive until
+    // every capture session and free-threaded frame pool has closed.
+    d3d: D3d,
     /// Private mode: the bound app instance. None: full screen only.
     target: Option<TargetBinding>,
 }
