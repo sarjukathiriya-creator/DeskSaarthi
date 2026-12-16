@@ -2,9 +2,9 @@
 
 ## Scope and status
 
-Baseline source: the first DeskSaarthi main merge (6764a17df8e3cd490f3ce307cba15d51a7324019), with inherited Freefall 0.2.0 runtime and packaging. No available run has been observed in this fork at the time of writing (2026-12-16); CI workflow metadata reports active. This is not evidence that tests pass or that Actions billing/runner availability is configured.
+Baseline source: the first DeskSaarthi main merge (6764a17df8e3cd490f3ce307cba15d51a7324019), with inherited Freefall 0.2.0 runtime and packaging. [Windows baseline run 49875944378](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49875944378) passed on commit `4a1fe96`. The laptop tester confirmed installation, Start menu registration, backend connection, simulated desktop, private dry runs with Notepad, Chrome and Calculator, the second-monitor capture border and double-Esc cancellation. The scripted provider cannot verify screen interpretation, isolation or live input.
 
-The existing broad CI is unchanged. The focused [Windows baseline workflow](.github/workflows/windows-baseline.yml) runs when its own file changes in PRs and can be manually dispatched from Actions after merging. It uses GitHub disposable Windows x64 runners, pinned actions and toolchain, no model API key and read-only repository permissions. It publishes no release.
+Run macOS checks separately from Actions → macOS validation → Run workflow after merge. The focused [Windows baseline workflow](.github/workflows/windows-baseline.yml) runs when its own file changes in PRs and can be manually dispatched from Actions after merging. It uses GitHub disposable Windows x64 runners, pinned actions and toolchain, no model API key and read-only repository permissions. It publishes no release.
 
 ## Automated baseline
 
@@ -19,7 +19,7 @@ The existing broad CI is unchanged. The focused [Windows baseline workflow](.git
 
 There are 31 inherited named Windows test exclusions in tests/conftest.py at baseline: 19 in Codex provider tests, 1 home path case in config, 4 data directory cases, 6 element cases and 1 log permission case. Do not erase these exclusions to claim compatibility; fix underlying issues with coverage before removing them. Skipped cases prevent claiming full compatibility. Record actual collected/parametrized skip counts separately.
 
-## Physical Windows 11 x64 acceptance (not executed)
+## Physical Windows 11 x64 acceptance (partially tested)
 
 Use non-sensitive fixture applications and no elevated windows. Prefer a clean disposable VM for inherited packaging, because the existing MSI shares Freefall's name, upgrade identity and installation path. Do not install the baseline alongside upstream Freefall. Verify the SHA256 against the artifact before running. The MSI is unsigned, not a public release, and will retain the inherited name. Never bypass security warnings for unverified downloads.
 

@@ -8,4 +8,5 @@ All DeskSaarthi-specific changes are recorded here; upstream history remains in 
 - Established independent Windows-first identity and tagline.
 - Added roadmap, project status and staged branding/compatibility plan.
 - Preserved inherited Freefall README with attribution and the original MIT licence.
-- Added focused Windows baseline workflow, acceptance checklist, and test-artifact checksum handling. PR #1 merged; runtime remains unchanged. No Windows run result or independent build published.
+- Added focused Windows baseline workflow, acceptance checklist, and test-artifact checksum handling. PR #1 merged; runtime remains unchanged. The Windows baseline passed and produced a test MSI.
+- Moved macOS Python, Rust, Swift and installer checks to a manual workflow. Windows, Linux and security checks remain automatic.

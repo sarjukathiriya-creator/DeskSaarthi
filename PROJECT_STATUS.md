@@ -22,6 +22,8 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 
 ## Evidence status
 
-The inherited CI workflow reports active, but no run results were present when checked. A new focused Windows workflow runs Python, Clippy/native/desktop fixtures, and then builds, installs, checks and uninstalls the inherited MSI, retaining a checksum-protected test artifact only after success. No workflow result, Windows build, or physical-machine test has been observed yet. See [WINDOWS_BASELINE.md](WINDOWS_BASELINE.md). Runtime remains unchanged.
+[Windows baseline run 49875944378](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49875944378) passed on commit `4a1fe96`. The laptop tester confirmed installation, Start menu registration, backend connection, simulated desktop, private dry runs with Notepad, Chrome and Calculator, the second-monitor capture border and double-Esc cancellation. The scripted provider cannot verify screen interpretation, isolation or live input.
 
-Next: merge the baseline workflow, run it from Actions, examine results and record evidence; then fix blockers before rebranding the installer or adding the graphical consent flow.
+See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and security checks run automatically. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
+
+Next, review the updated CI results before merging PR #2. The installer still uses the inherited Freefall name.
