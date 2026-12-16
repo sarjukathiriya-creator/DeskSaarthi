@@ -9,7 +9,7 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 - Inherited project version: 0.2.0 (not DeskSaarthi release)
 - Repository: https://github.com/sarjukathiriya-creator/DeskSaarthi
 - Licence: MIT, original notice retained.
-- Repo identity renamed; initial brand/roadmap PR prepared.
+- Repo identity renamed; identity/roadmap PR #1 merged (6764a17df8e3cd490f3ce307cba15d51a7324019). Focused Windows baseline workflow prepared for review.
 
 ## Known gaps to verify
 
@@ -22,6 +22,6 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 
 ## Evidence status
 
-This initial change is documentation-only: runtime unchanged, no Windows executable built or physical-machine test performed. Project owner will validate on Windows 11 x64; development will add reproducible automated checks and a release acceptance checklist.
+The inherited CI workflow reports active, but no run results were present when checked. A new focused Windows workflow runs Python, Clippy/native/desktop fixtures, and then builds, installs, checks and uninstalls the inherited MSI, retaining a checksum-protected test artifact only after success. No workflow result, Windows build, or physical-machine test has been observed yet. See [WINDOWS_BASELINE.md](WINDOWS_BASELINE.md). Runtime remains unchanged.
 
-Next: baseline builds/test inventory, Windows CI smoke run, secure packaging and graphical consent-flow design.
+Next: merge the baseline workflow, run it from Actions, examine results and record evidence; then fix blockers before rebranding the installer or adding the graphical consent flow.

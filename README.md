@@ -10,6 +10,7 @@ DeskSaarthi is a Windows-first, open-source desktop AI assistant in development,
 
 - [Roadmap and acceptance criteria](DEVELOPMENT_ROADMAP.md)
 - [Current status and baseline](PROJECT_STATUS.md)
+- [Windows validation plan](WINDOWS_BASELINE.md)
 - [Brand and compatibility plan](BRANDING.md)
 - [DeskSaarthi changelog](CHANGELOG.md)
 - [Inherited Freefall documentation](UPSTREAM_README.md)
