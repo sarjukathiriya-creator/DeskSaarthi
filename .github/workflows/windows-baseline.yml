@@ -9,6 +9,8 @@ on:
       - 'clients/windows/packaging/**'
       - 'src/freefall/windows_demo.py'
       - 'tests/test_windows_demo.py'
+      - 'src/freefall/windows_console.py'
+      - 'tests/test_windows_console.py'
 
 permissions:
   contents: read

@@ -5,7 +5,7 @@ Target: safe, reliable Windows desktop assistant. Each phase requires a PR, auto
 | Phase | Scope | Acceptance gate |
 |---|---|---|
 | 0 | Project foundation and baseline | Pin upstream commit; inventory Windows capabilities and risks; verify CI and baseline installer |
-| 1 | Windows build/runtime reliability (in progress, offline self-test first) | Clean Windows x64 install, startup, doctor, uninstall; no admin execution required to operate ordinary apps |
+| 1 | Windows build/runtime reliability (offline demo verified, Phase 1B console and doctor in testing) | Clean Windows x64 install, startup, doctor, uninstall; no admin execution required to operate ordinary apps |
 | 2 | Branding and graphical companion | Original UI, branded packaging, correct local config/update isolation, consent UI |
 | 3 | Input and accessibility | Reversible Notepad/Calculator fixtures, input pacing, cancellation, keyboard release, privilege limits |
 | 4 | Capture and display geometry | Multiple monitors, scaling, window isolation, redaction, capture failure handling |

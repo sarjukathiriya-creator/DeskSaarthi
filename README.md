@@ -23,6 +23,28 @@ Windows 11 x64 first; Windows 10 support requires separate verification. Planned
 
 Until packaging is migrated, the inherited runtime and build commands retain their Freefall names. Original upstream screenshots, demos and measurements in the inherited documentation describe Freefall, not a tested DeskSaarthi release.
 
+## Windows console (Phase 1B test MSI)
+
+Use a new non-administrator PowerShell window after installing the matching test build. The existing Freefall Start menu shortcut still opens the inherited launcher.
+
+```powershell
+desksaarthi-doctor
+desksaarthi
+```
+
+The doctor checks the installed client and launchers on disk, reports whether the optional OpenRouter key is present and runs a local demo. A passing check exits with code 0. It does not test provider credentials or network access.
+
+The console starts in scripted demo mode every time. Type `/demo` twice to test restart and cleanup. Each run uses a fresh loopback backend and simulated desktop. It retries one failed demo once. Plain text in demo mode plays the same fixed script regardless of your input. Use `/doctor` to troubleshoot, `/help` to list commands and `/quit` to exit.
+
+### Choose a model for text planning
+
+- Use `/model ollama:NAME`, replacing NAME with a model from `ollama list` on this laptop. Ollama must already be running at 127.0.0.1 port 11434. Choose an installed local model for offline use. Ollama itself can route cloud models externally.
+- Use `/model openrouter:ID` with the exact hosted model ID if you have set `OPENROUTER_API_KEY` before launch. Confirm with `YES` to send subsequent tasks to OpenRouter and its provider. Usage may incur charges. Keep keys and sensitive data out of the prompt.
+- Type a task and press Enter. Each model request contains only a planning instruction and the current task. No screenshots, prior messages or control tools are supplied. The console prints suggested steps and takes no actions. Failed model requests are never automatically resent.
+- Use `/model demo` to return to the offline script. Model selection is session-only. Invalid selections and declined confirmations reset to demo.
+
+Optional `/log on` appends UTC timestamps, operation names and outcomes to `%LOCALAPPDATA%\DeskSaarthi\events.log`. It omits task text, replies, keys and model IDs. Use `/log off` to stop. Delete the file manually to clear history.
+
 ## Windows offline self-test (Phase 1 preview)
 
 Use the test MSI from the Windows baseline workflow for this change. Earlier installers lack this command. The MSI still shares Freefall's installation identity. Use a clean Windows x64 test machine and follow the [installation precautions](WINDOWS_BASELINE.md).

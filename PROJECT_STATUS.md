@@ -26,4 +26,6 @@ Date: 2026-12-16. Current stage: Phase 1 (in progress). First independent releas
 
 See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and CodeQL for Python, Rust and GitHub Actions run automatically. The manual macOS workflow includes Swift CodeQL. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
 
-Phase 1 adds a one-command offline self-test with automatic port assignment and cleanup. MSI validation now runs it twice. Physical verification of this new command as a standard user is pending. The inherited interactive launcher, live backend recovery and full Windows diagnostics remain follow-up work.
+[PR #3](https://github.com/sarjukathiriya-creator/DeskSaarthi/pull/3) merged at `6b00330`. The offline demo passed twice on the tester's laptop. See [Windows evidence](WINDOWS_BASELINE.md).
+
+Phase 1B adds an interactive console, offline diagnostics, one retry for failed demo backends, optional event logging and session-only text planning through Ollama or OpenRouter. The launcher starts offline. The MSI retains its Freefall identity. Windows acceptance for these new commands and real model responses is pending. Live desktop automation and graphical controls remain separate roadmap work.
