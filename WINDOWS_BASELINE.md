@@ -49,3 +49,7 @@ Additional acceptance after branded packaging: separate identity and safe upgrad
 3. Run `/log on`, `/demo`, `/demo`, and `/doctor`. Check for success after each and verify the reported listeners close. If a service already uses 8765, leave it alone and confirm it remains available.
 4. Optionally select an installed local Ollama model and enter two harmless tasks. Verify independent replies. Select an unavailable model and verify the prompt returns without sending anything to a different provider.
 5. Use `/model demo`, `/log off`, then `/quit`. Check exit code 0, no leftover backend and no task text or keys in the event log. Confirm the two new commands are removed on uninstall.
+
+## Start menu regression
+
+On the Phase 1B laptop build the console worked from PowerShell, but the legacy Freefall shortcut attempted a fixed-port backend on occupied port 8765. On the new test build, leave any existing service alone. Search Start for DeskSaarthi and launch it as a standard user. Expect one console at `[demo] >`, no model key warning and no separate backend window. Run `/doctor` and `/quit`. Confirm the original service is unaffected and uninstall removes the shortcut.

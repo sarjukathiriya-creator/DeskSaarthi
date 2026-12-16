@@ -13,3 +13,4 @@ All DeskSaarthi-specific changes are recorded here; upstream history remains in 
 - Added `desksaarthi-demo` to the Windows test MSI with a temporary local backend, simulated desktop, timeout and restart checks. PR #2 completed the Phase 0 baseline.
 - Keep the Windows graphics device alive through capture session teardown and verify the offline demo launcher in packaging tests.
 - Added `desksaarthi` and `desksaarthi-doctor` to the Windows test MSI. Added one offline retry, opt-in event logging, and session-only Ollama and OpenRouter text planning. Recorded both PR #3 laptop runs.
+- Point the Windows Start menu at the DeskSaarthi offline console. Keep the inherited installer identity and legacy launcher available by path.
