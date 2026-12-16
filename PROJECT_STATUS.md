@@ -9,7 +9,7 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 - Inherited project version: 0.2.0 (not DeskSaarthi release)
 - Repository: https://github.com/sarjukathiriya-creator/DeskSaarthi
 - Licence: MIT, original notice retained.
-- Repo identity renamed; initial brand/roadmap PR prepared.
+- Repo identity renamed; identity/roadmap PR #1 merged (6764a17df8e3cd490f3ce307cba15d51a7324019). Focused Windows baseline workflow prepared for review.
 
 ## Known gaps to verify
 
@@ -22,6 +22,8 @@ Date: 2026-12-16. Current stage: Phase 0 (in progress). First independent releas
 
 ## Evidence status
 
-This initial change is documentation-only: runtime unchanged, no Windows executable built or physical-machine test performed. Project owner will validate on Windows 11 x64; development will add reproducible automated checks and a release acceptance checklist.
+[Windows baseline run 49875944378](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49875944378) passed on commit `4a1fe96`. The laptop tester confirmed installation, Start menu registration, backend connection, simulated desktop, private dry runs with Notepad, Chrome and Calculator, the second-monitor capture border and double-Esc cancellation. The scripted provider cannot verify screen interpretation, isolation or live input.
 
-Next: baseline builds/test inventory, Windows CI smoke run, secure packaging and graphical consent-flow design.
+See [Windows acceptance plan](WINDOWS_BASELINE.md) for remaining tests. Windows, Linux and CodeQL for Python, Rust and GitHub Actions run automatically. The manual macOS workflow includes Swift CodeQL. macOS validation runs on demand after GitHub could not allocate hosted Mac runners in PR #2.
+
+Next, review the updated CI results before merging PR #2. The installer still uses the inherited Freefall name.
