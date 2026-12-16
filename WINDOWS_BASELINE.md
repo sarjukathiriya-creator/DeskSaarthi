@@ -4,7 +4,7 @@
 
 Baseline source: the first DeskSaarthi main merge (6764a17df8e3cd490f3ce307cba15d51a7324019), with inherited Freefall 0.2.0 runtime and packaging. [Windows baseline run 49875944378](https://github.com/sarjukathiriya-creator/DeskSaarthi/actions/runs/49875944378) passed on commit `4a1fe96`. The laptop tester confirmed installation, Start menu registration, backend connection, simulated desktop, private dry runs with Notepad, Chrome and Calculator, the second-monitor capture border and double-Esc cancellation. The scripted provider cannot verify screen interpretation, isolation or live input.
 
-Run macOS checks separately from Actions → macOS validation → Run workflow after merge. The focused [Windows baseline workflow](.github/workflows/windows-baseline.yml) runs when its own file changes in PRs and can be manually dispatched from Actions after merging. It uses GitHub disposable Windows x64 runners, pinned actions and toolchain, no model API key and read-only repository permissions. It publishes no release.
+Run macOS checks separately from Actions → macOS validation → Run workflow after merge. The focused [Windows baseline workflow](.github/workflows/windows-baseline.yml) runs when its workflow, Windows packaging, offline demo or demo tests change in PRs and can be manually dispatched from Actions after merging. It uses GitHub disposable Windows x64 runners, pinned actions and toolchain, no model API key and read-only repository permissions. It publishes no release.
 
 ## Automated baseline
 

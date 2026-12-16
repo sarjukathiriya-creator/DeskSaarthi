@@ -86,12 +86,20 @@ Push-Location -LiteralPath $env:TEMP
 $OldPath = $env:Path
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 try {
-  foreach ($Name in @("freefall-brain.cmd", "freefall-windows.exe")) {
+  foreach ($Name in @("freefall-brain.cmd", "freefall-windows.exe", "desksaarthi-demo.cmd")) {
     $Found = @(& where.exe $Name 2>$null)
     if ($LASTEXITCODE -ne 0 -or -not $Found) { throw "$Name is not on PATH after install" }
     $Want = Join-Path $BinDir $Name
     if ($Found[0].Trim() -ne $Want) { throw "$Name resolves to '$($Found[0])', expected '$Want'" }
     Write-Host "on PATH: $Name -> $($Found[0])"
+  }
+  # Exercise the installed runtime twice, including teardown after each session.
+  foreach ($Attempt in 1..2) {
+    $Demo = & cmd.exe /d /c "desksaarthi-demo.cmd" | Out-String
+    if ($LASTEXITCODE -ne 0 -or $Demo -notmatch "DeskSaarthi offline demo: PASS") {
+      throw "Offline demo attempt $Attempt failed. Output: $Demo"
+    }
+    Write-Host $Demo
   }
   # By name, through the bin\ launcher, to the brain: it answers --help.
   $Help = & cmd.exe /d /c "freefall-brain.cmd --help" | Out-String

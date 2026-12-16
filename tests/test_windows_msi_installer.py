@@ -153,15 +153,26 @@ def test_no_new_program_ships_for_the_start_menu():
     # The only program the build copies in is the client; cmd.exe runs the launchers.
     copied = re.findall(r"Copy-Item -LiteralPath \(Join-Path [^)]*\"([^\"]+\.exe)\"\)", SCRIPT)
     assert copied == ["clients\\target\\release\\freefall-windows.exe"]
-    assert 'foreach ($Launcher in @("freefall.cmd", "freefall-brain.cmd", "bin\\freefall-brain.cmd"))' in SCRIPT
+    launchers = r'"freefall.cmd", "freefall-brain.cmd", "bin\freefall-brain.cmd", "bin\desksaarthi-demo.cmd"'
+    assert f"foreach ($Launcher in @({launchers}))" in SCRIPT
     assert '($Text -replace "`r?`n", "`r`n")' in SCRIPT, "launchers are written with CRLF"
+
+
+def test_offline_demo_uses_the_isolated_runtime_and_runs_twice():
+    shim = (PKG / "bin" / "desksaarthi-demo.cmd").read_text(encoding="ascii")
+    assert r'"%~dp0..\brain\python\python.exe" -I -B -m freefall.windows_demo' in shim.splitlines()
+    assert "%*" not in shim
+    assert "exit /b %errorlevel%" in shim
+    assert "foreach ($Attempt in 1..2)" in CHECK
+    assert 'cmd.exe /d /c "desksaarthi-demo.cmd"' in CHECK
+    assert "DeskSaarthi offline demo: PASS" in CHECK
 
 
 def test_freefall_brain_cmd_works_by_name_from_path():
     """Public #1105: in a new CMD window, `freefall-brain.cmd` was "not
     recognized". The installer puts only bin\\ on PATH, and the brain launcher
     sits one folder up. bin\\freefall-brain.cmd runs it, and the install check
-    finds both commands on the new PATH and starts the brain by name."""
+    finds all three commands on the new PATH and starts the brain by name."""
     envs = [e for e in wxs().iter(f"{W}Environment") if e.get("Name") == "PATH"]
     assert [e.get("Value") for e in envs] == ["[INSTALLFOLDER]bin"], "PATH gets bin\\ and nothing else"
     # The machine PATH, taken away on uninstall (public #1131).
@@ -179,7 +190,7 @@ def test_freefall_brain_cmd_works_by_name_from_path():
         '"bin\\freefall-brain.cmd"',
         '[Environment]::GetEnvironmentVariable("Path", "Machine")',
         "& where.exe $Name",
-        '@("freefall-brain.cmd", "freefall-windows.exe")',
+        '@("freefall-brain.cmd", "freefall-windows.exe", "desksaarthi-demo.cmd")',
         'cmd.exe /d /c "freefall-brain.cmd --help"',
         "$env:Path = $OldPath",
         # Public #1131: bin\ is on the machine PATH and gone after uninstall;

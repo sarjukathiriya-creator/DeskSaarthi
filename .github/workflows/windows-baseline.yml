@@ -6,6 +6,9 @@ on:
   pull_request:
     paths:
       - '.github/workflows/windows-baseline.yml'
+      - 'clients/windows/packaging/**'
+      - 'src/freefall/windows_demo.py'
+      - 'tests/test_windows_demo.py'
 
 permissions:
   contents: read
